@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dec3bb8965f24a848943bd5af6e442d0, type: 3}
+  m_Name: Citizen
+  m_EditorClassIdentifier: 
+  type: 1
+  frontSprite: {fileID: 21300000, guid: 29ff2a1558d46d84d81aa0ff3b56202b, type: 3}
+  backSprite: {fileID: 21300000, guid: c4992d0a19630b44eb6f001ee2959967, type: 3}
