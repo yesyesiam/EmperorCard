@@ -63,8 +63,6 @@ public class ClientEnemyCardUI : MonoBehaviour
     public void Reset()
     {
         Cleanup();
-        // туду : мб еще чистить карты и selectedCard. а потом заново создавать.
-        // ну или не париться и оставить так
     }
 
     private void Cleanup()
@@ -125,11 +123,6 @@ public class ClientEnemyCardUI : MonoBehaviour
 
     private void ShowFrontSide(CardData data)
     {
-        if (!selectedCard.gameObject.activeSelf)
-        {
-            return;
-        }
-
         var cardImage = selectedCard;
 
         float halfDuration = AnimationConstants.FlipDuration / 2;
@@ -147,10 +140,5 @@ public class ClientEnemyCardUI : MonoBehaviour
 
         // 3. Разжимаем обратно до 1
         flipSeq.Append(cardImage.transform.DOScaleX(1, halfDuration).SetEase(Ease.OutQuad));
-    }
-
-    private void LateUpdate()
-    {
-        SimpleEventBus.Instance.ExecuteQueue();
     }
 }

@@ -226,7 +226,7 @@ public class BattleManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
             {
                 Debug.Log($"Игрок с индексом {i} сменил False на True!");
 
-                SimpleEventBus.Instance.Raise(new TurnEndedEvent { }, 10);
+                SimpleEventBus.Instance.Publish(new TurnEndedEvent { });
             }
         }
     }
@@ -248,7 +248,7 @@ public class BattleManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
 
         SimpleEventBus.Instance.OnEnemyCardRevealed?.Invoke(cardID);//Raise вместо этого
 
-        SimpleEventBus.Instance.Raise(new CardRevealedEvent { card = cardID });
+        SimpleEventBus.Instance.Publish(new CardRevealedEvent { card = cardID });
 
         Debug.Log("OnCardsRevealed");
     }
@@ -363,7 +363,6 @@ public class BattleManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
         
         int foundIndex = -1;
 
-        // 1. Ищем индекс карты
         for (int i = 0; i < deck.Count; i++)
         {
             if (deck.Cards[i] == cardID)
@@ -375,16 +374,14 @@ public class BattleManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
 
         if (foundIndex != -1)
         {
-            // 2. Сдвигаем элементы влево, чтобы "удалить" карту
+            // Сдвигаем элементы влево, чтобы "удалить" карту
             for (int i = foundIndex; i < deck.Count - 1; i++)
             {
                 deck.Cards.Set(i, deck.Cards[i + 1]);
             }
 
-            // 3. Уменьшаем счетчик
             deck.Count--;
 
-            // 4. Записываем обновленную структуру обратно в сетевой словарь
             Decks.Set(deckIndex, deck);
 
             Debug.Log($"[Сервер] Карта {cardID} удалена у стороны {deckIndex}. Осталось: {deck.Count}");
@@ -437,7 +434,7 @@ public class BattleManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
                 return i;
             }
         }
-        return -1; // Еще не назначено
+        return -1;
     }
 
     private int GetPlayerIndex(PlayerRef player)
@@ -447,14 +444,14 @@ public class BattleManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
             if (PlayerAssignments[i] == player) return i;
         }
 
-        return -1; // Игрок не найден
+        return -1;
     }
 
     private void ShufflePlayesrAssignmentsArray()
     {
         PlayerRef[] tempArray = PlayerAssignments.ToArray();
 
-        // 2. Перемешиваем (Алгоритм Фишера-Йетса)
+        // Перемешиваем (Алгоритм Фишера-Йетса)
         for (int i = tempArray.Length - 1; i > 0; i--)
         {
             int randomIndex = UnityEngine.Random.Range(0, i + 1);
